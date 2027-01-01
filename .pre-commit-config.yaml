@@ -1,0 +1,33 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: ruff check --force-exclude
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: mypy --config-file pyproject.toml
+        language: system
+        types: [python]
+      - id: eslint
+        name: eslint
+        entry: eslint --max-warnings=0
+        language: system
+        files: ^(src/main/resources/static/js/.*\.js|eslint\.config\.mjs)$
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck -S warning
+        language: system
+        types: [shell]
+      - id: yamllint
+        name: yamllint
+        entry: yamllint -s
+        language: system
+        types: [yaml]
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$

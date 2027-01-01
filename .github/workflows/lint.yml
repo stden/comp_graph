@@ -1,0 +1,53 @@
+name: Lint
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Install linters
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff mypy yamllint
+          npm install -g eslint
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Run Ruff
+        run: ruff check .
+
+      - name: Run mypy
+        run: mypy TikZ
+
+      - name: Run ESLint
+        run: eslint --max-warnings=0 .
+
+      - name: Run ShellCheck
+        run: shellcheck -S warning run-fractals.sh TikZ/compile_all.sh
+
+      - name: Run yamllint
+        run: yamllint -s .
+
+      - name: Run actionlint
+        run: actionlint
